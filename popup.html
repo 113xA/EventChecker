@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Checker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      min-width: 220px;
+      font-family: 'Google Sans', Roboto, -apple-system, sans-serif;
+      font-size: 14px;
+      color: #202124;
+      background: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8eaed; background: #202124; }
+    }
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .label { font-weight: 400; }
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      background: #dadce0;
+      border-radius: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch.active { background: #1a73e8; }
+    .switch.active::after { transform: translateX(18px); }
+    @media (prefers-color-scheme: dark) {
+      .switch { background: #5f6368; }
+      .switch.active { background: #8ab4f8; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Event Checker</h1>
+  <div class="row">
+    <span class="label">Enable Confetti</span>
+    <div id="confetti-toggle" class="switch active" role="switch" aria-checked="true"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

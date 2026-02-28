@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Event Checker",
+  "version": "1.2",
+  "description": "Mark Google Calendar events as completed with checkmarks and confetti.",
+  "permissions": ["storage", "identity"],
+  "oauth2": {
+    "client_id": "YOUR_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/calendar.events"]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Event Checker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "css": ["styles.css"],
+      "js": ["api.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+/* Ensure processed event blocks can position the absolute button and do not clip it */
+.gcal-completer-event-block {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+/* The custom checkmark/unmark button - centered vertically, visible on colored event blocks in light/dark mode */
+.gcal-completer-btn {
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5f6368;
+    opacity: 1;
+    transition: background 0.2s ease, color 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.gcal-completer-btn:hover {
+    background: rgba(248, 249, 250, 1);
+    color: #202124;
+}
+
+/* Dark theme - invert for contrast */
+@media (prefers-color-scheme: dark) {
+    .gcal-completer-btn {
+        background: rgba(60, 64, 67, 0.95);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #e8eaed;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+    .gcal-completer-btn:hover {
+        background: rgba(95, 99, 104, 1);
+        color: #fff;
+    }
+}
+
+.gcal-completer-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* The state applied to the whole event block when completed - 70% grayscale + saturate for visible color tint */
+.gcal-completer-completed {
+    opacity: 0.5 !important;
+    filter: grayscale(70%) saturate(0.4) !important;
+}
+
+/* Line-through title and text inside the completed event */
+.gcal-completer-completed span,
+.gcal-completer-completed div {
+    text-decoration: line-through !important;
+}
+
+/* Injected context menu item - match GCal menu styling */
+.gcal-completer-menu-item {
+    padding: 8px 16px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+    color: #202124 !important;
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: background-color 0.15s ease !important;
+}
+
+.gcal-completer-menu-item:hover {
+    background-color: rgba(128, 134, 139, 0.15) !important;
+}
+
+/* Dark theme - white text to match Google's native menu items */
+@media (prefers-color-scheme: dark) {
+    .gcal-completer-menu-item {
+        color: #e8eaed !important;
+    }
+    .gcal-completer-menu-item:hover {
+        background-color: rgba(255, 255, 255, 0.08) !important;
+    }
+}
